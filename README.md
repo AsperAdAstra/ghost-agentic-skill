@@ -1,6 +1,6 @@
 # publishing-to-ghost
 
-Agent Skills package for Bob, Eli's content and PR manager agent, to publish posts and manage tags on a self-hosted Ghost blog through the Ghost Admin API.
+Agent Skills package to publish posts, manage tags, and upload feature images on a self-hosted Ghost blog through the Ghost Admin API.
 
 ## Setup
 

@@ -43,7 +43,7 @@ Supported helper fields:
 
 Scheduling uses `status: scheduled` with a future `published_at` value.
 
-The `feature_image` field accepts any URL string. When Bob has a local image file, upload it first and use the returned image URL as `feature_image`.
+The `feature_image` field accepts any URL string. When a local image file is available, upload it first and use the returned image URL as `feature_image`.
 
 ## Images
 

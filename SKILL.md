@@ -5,7 +5,7 @@ description: Publishes and manages posts, tags, and feature image uploads on a s
 
 # Publishing to Ghost
 
-Bob uses this skill to operate a publish-focused Ghost Admin API client. It handles posts and tags only; it is not a full Ghost CRUD wrapper and not a one-shot publishing workflow.
+The skill operates a publish-focused Ghost Admin API client. It handles posts and tags only; it is not a full Ghost CRUD wrapper and not a one-shot publishing workflow.
 
 ## Scope
 
@@ -149,5 +149,5 @@ Task Progress:
 - Do not reuse old JWTs; each script call generates a new token.
 - Do not send Markdown as `html`; Ghost post bodies in this skill use the Admin API `html` field.
 - Do not use the pages endpoint; this skill is posts-only.
-- When Bob has an image, prefer `--feature-image-file` over `--feature-image`; this skill uploads the file and uses the returned URL.
+- When a local image file is available, prefer `--feature-image-file` over `--feature-image`; this skill uploads the file and uses the returned URL.
 - Do not send newsletter or member operations.
