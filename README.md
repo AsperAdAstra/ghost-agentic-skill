@@ -19,4 +19,6 @@ GHOST_DRY_RUN=1 scripts/ghost_post.sh create-draft \
   --tag "Announcements"
 ```
 
+With an image: `scripts/ghost_post.sh create-draft --title "Launch notes" --html "<p>Body</p>" --feature-image-file /tmp/post-image.jpg`
+
 The scripts print JSON to stdout and status messages to stderr.

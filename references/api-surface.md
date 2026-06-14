@@ -43,6 +43,32 @@ Supported helper fields:
 
 Scheduling uses `status: scheduled` with a future `published_at` value.
 
+The `feature_image` field accepts any URL string. When Bob has a local image file, upload it first and use the returned image URL as `feature_image`.
+
+## Images
+
+Endpoint:
+
+- `POST /ghost/api/admin/images/upload/`
+
+Image uploads use `multipart/form-data` with these fields:
+
+- `file`: uploaded file content
+- `purpose`: optional upload purpose, either `image` or `profile_image`; helpers default to `image`
+
+Response shape:
+
+```json
+{
+  "images": [
+    {
+      "url": "https://blog.example.com/content/images/example.jpg",
+      "ref": "example.jpg"
+    }
+  ]
+}
+```
+
 ## Tags
 
 Endpoints:

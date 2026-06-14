@@ -19,6 +19,7 @@ Create options:
   --status draft|published|scheduled
   --tag NAME_OR_SLUG       Repeatable
   --feature-image URL
+  --feature-image-file PATH
   --visibility public|members|paid|tiers
   --custom-excerpt TEXT
   --meta-title TEXT
@@ -32,6 +33,10 @@ urlencode() {
 
 api() {
   "$(ghost_post_dir)/ghost_api.sh" "$@"
+}
+
+image_api() {
+  "$(ghost_post_dir)/ghost_image.sh" "$@"
 }
 
 json_string_array() {
@@ -49,6 +54,7 @@ create_draft() {
   excerpt=
   status=draft
   feature_image=
+  feature_image_file=
   visibility=
   custom_excerpt=
   meta_title=
@@ -64,6 +70,7 @@ create_draft() {
       --status) status=$2; shift 2 ;;
       --tag) printf '%s\n' "$2" >>"$tags_file"; shift 2 ;;
       --feature-image) feature_image=$2; shift 2 ;;
+      --feature-image-file) feature_image_file=$2; shift 2 ;;
       --visibility) visibility=$2; shift 2 ;;
       --custom-excerpt) custom_excerpt=$2; shift 2 ;;
       --meta-title) meta_title=$2; shift 2 ;;
@@ -84,6 +91,24 @@ create_draft() {
     echo "ghost_post: --html or --html-file is required" >&2
     rm -f "$tags_file"
     return 2
+  fi
+  if [ -n "$feature_image" ] && [ -n "$feature_image_file" ]; then
+    echo "ghost_post: choose --feature-image or --feature-image-file, not both" >&2
+    rm -f "$tags_file"
+    return 2
+  fi
+  if [ -n "$feature_image_file" ]; then
+    image_response=$(image_api upload --file "$feature_image_file") || {
+      rm -f "$tags_file"
+      return 1
+    }
+    feature_image=$(printf '%s' "$image_response" | jq -r '.images[0].url // .url // empty')
+    if [ -z "$feature_image" ] || [ "$feature_image" = "null" ]; then
+      echo "ghost_post: image upload response did not include a URL" >&2
+      rm -f "$tags_file"
+      return 1
+    fi
+    echo "ghost_post: image upload returned feature_image URL" >&2
   fi
 
   payload=$(mktemp)

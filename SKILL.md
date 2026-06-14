@@ -1,6 +1,6 @@
 ---
 name: publishing-to-ghost
-description: Publishes and manages posts and tags on a self-hosted Ghost blog through the Ghost Admin API. Use when creating, updating, publishing, scheduling, listing, or deleting posts on a self-hosted Ghost blog, or when the user mentions Ghost, Ghost Admin API, or ghost-publisher.
+description: Publishes and manages posts, tags, and feature image uploads on a self-hosted Ghost blog through the Ghost Admin API. Use when creating, updating, publishing, scheduling, listing, or deleting posts on a self-hosted Ghost blog, uploading an image for a Ghost post, or when the user mentions Ghost, Ghost Admin API, or ghost-publisher.
 ---
 
 # Publishing to Ghost
@@ -12,6 +12,7 @@ Bob uses this skill to operate a publish-focused Ghost Admin API client. It hand
 Use for:
 
 - Creating draft posts with title, HTML, excerpt, status, tags, feature image, visibility, custom excerpt, meta title, or meta description
+- Image Upload for post feature images
 - Publishing posts immediately or scheduling posts with `published_at`
 - Updating posts, including status flips, body edits, and tag attachment
 - Getting, listing, and deleting posts
@@ -23,7 +24,6 @@ Skip explicitly:
 - Member, newsletter, or email sends
 - Theme or setting changes
 - Page resources
-- Image upload endpoint
 
 ## Required Environment
 
@@ -46,6 +46,7 @@ Task Progress:
 - [ ] Choose exactly one operation for the current turn.
 - [ ] Use the narrow post or tag helper when it fits.
 - [ ] Use `scripts/ghost_api.sh` for raw endpoint calls that helpers do not cover.
+- [ ] When `--feature-image-file` is used, confirm the upload returned a URL before continuing.
 - [ ] Inspect structured JSON on stdout and stderr status before deciding the next operation.
 
 ## Commands
@@ -70,6 +71,16 @@ scripts/ghost_post.sh create-draft \
   --title "Launch notes" \
   --html-file body.html \
   --excerpt "Short summary" \
+  --tag "Announcements"
+```
+
+Create a draft post with image:
+
+```bash
+scripts/ghost_post.sh create-draft \
+  --title "Launch notes" \
+  --html-file body.html \
+  --feature-image-file /tmp/post-image.jpg \
   --tag "Announcements"
 ```
 
@@ -138,5 +149,5 @@ Task Progress:
 - Do not reuse old JWTs; each script call generates a new token.
 - Do not send Markdown as `html`; Ghost post bodies in this skill use the Admin API `html` field.
 - Do not use the pages endpoint; this skill is posts-only.
-- Do not upload images through this skill; pass an existing URL as `feature_image`.
+- When Bob has an image, prefer `--feature-image-file` over `--feature-image`; this skill uploads the file and uses the returned URL.
 - Do not send newsletter or member operations.
